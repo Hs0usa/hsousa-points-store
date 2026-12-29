@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010"><title>HSOUSA — Points Store</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--line:#343434;--white:#f4f4f4;--muted:#a5a5a5;--accent:#ededed;--radius:17px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.top{height:72px;border-bottom:1px solid #292929;background:#0d0d0df2;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.brand{font-weight:1000;font-style:italic;letter-spacing:-2px;font-size:27px;transform:skew(-9deg);text-shadow:2px 2px #555}.brand small{font-size:10px;display:block;letter-spacing:4px;text-align:center;margin-top:-7px}.nav{display:flex;gap:26px;color:#ccc}.nav a:hover{color:white}.twitch,.primary{background:#eee;color:#101010;border:0;border-radius:10px;padding:11px 17px;font-weight:850}.wrap{max-width:1220px;margin:auto;padding:28px 22px 70px}.hero{position:relative;overflow:hidden;border:1px solid #3a3a3a;border-radius:22px;padding:62px 38px 38px;background:radial-gradient(ellipse at 70% 20%,#373737 0,transparent 36%),linear-gradient(120deg,#171717,#080808 70%);min-height:320px}.hero:before{content:'HSOUSA';position:absolute;right:-15px;bottom:-80px;font-size:clamp(100px,20vw,250px);font-weight:1000;font-style:italic;color:#ffffff08;letter-spacing:-15px;pointer-events:none}.tag{color:#aaa;text-transform:uppercase;letter-spacing:4px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.95;letter-spacing:-4px;margin:12px 0 16px;font-weight:1000;font-style:italic}.hero h1 span{display:block;color:#a8a8a8}.hero p{color:#c3c3c3;max-width:560px;margin:0 0 25px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.ghost{border:1px solid #555;color:#eee;background:#161616;border-radius:10px;padding:10px 16px;font-weight:750}.balance{position:absolute;right:35px;bottom:32px;width:230px;background:#101010e8;border:1px solid #4a4a4a;border-radius:15px;padding:17px}.balance .num{font-size:29px;font-weight:900}.balance small{color:#aaa}.balance .line{height:1px;background:#333;margin:12px 0}.balance strong{font-size:12px}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 35px}.strip div{border:1px solid #292929;background:#111;border-radius:12px;padding:14px;color:#ddd;font-size:13px;font-weight:750}.strip b{display:block;font-size:19px;margin-bottom:3px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 16px}.section-head h2{font-size:27px;letter-spacing:-1px;margin:0}.section-head p{margin:3px 0 0;color:#999}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.filter{border:1px solid #393939;background:#111;color:#ccc;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:800}.filter.active{background:#eee;color:#111;border-color:#eee}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(150deg,#1b1b1b,#101010);border:1px solid #333;border-radius:16px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#777}.visual{height:165px;background:radial-gradient(circle at 50% 40%,#555,#222 48%,#101010 75%);display:grid;place-items:center;position:relative;overflow:hidden}.visual:after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 35%,#fff1)}.symbol{font-size:67px;filter:drop-shadow(0 8px 10px #000);z-index:1}.pill{position:absolute;top:12px;left:12px;background:#eee;color:#111;border-radius:5px;padding:4px 8px;font-size:9px;font-weight:950;letter-spacing:1px;z-index:2}.body{padding:16px}.body h3{margin:0;font-size:17px}.body p{margin:5px 0 13px;color:#999;font-size:12px;min-height:38px}.cost{font-size:18px;font-weight:950;margin-bottom:12px}.cost small{font-size:10px;color:#999}.redeem{width:100%;border:0;border-radius:9px;background:#eaeaea;color:#111;padding:10px;font-weight:900}.redeem:disabled{opacity:.4;cursor:not-allowed}.note{border:1px solid #333;background:#111;border-radius:15px;padding:19px;margin-top:30px;color:#aaa;font-size:13px}.note strong{color:#eee}.footer{border-top:1px solid #292929;padding:25px;text-align:center;color:#777;font-size:12px}.modal-back{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:10}.modal-back.open{display:grid}.modal{width:min(440px,100%);background:#171717;border:1px solid #555;border-radius:17px;padding:22px;box-shadow:0 20px 70px #000}.modal h3{margin:0 0 8px}.modal p{color:#aaa;font-size:13px}.modal-actions{display:flex;gap:10px;margin-top:20px}.modal-actions button{flex:1}.close{background:transparent;border:1px solid #555;color:white;border-radius:9px;padding:10px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:11px 17px;border-radius:10px;font-weight:800;display:none;z-index:20}.toast.show{display:block}@media(max-width:800px){.nav{display:none}.hero{padding:42px 23px 175px}.balance{left:23px;right:auto;bottom:20px;width:calc(100% - 46px)}.strip{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.wrap{padding:18px 14px 45px}.hero h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}.visual{height:180px}.section-head{align-items:start;flex-direction:column}.twitch{padding:9px 11px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="#">♛ HSOUSA<small>POINTS STORE</small></a><nav class="nav"><a href="#loja">Loja</a><a href="#como-funciona">Como funciona</a><a href="#recompensas">Recompensas</a></nav><button class="twitch" id="login">▣ Entrar com Twitch</button></header>
+<main class="wrap">
+<section class="hero"><div class="tag">A tua comunidade. As tuas recompensas.</div><h1>HSOUSA <span>POINTS STORE</span></h1><p>Junta pontos a acompanhar as streams e troca-os por recompensas exclusivas, experiências e peças feitas em impressão 3D.</p><div class="hero-actions"><a class="primary" href="#loja">Explorar recompensas ↓</a><a class="ghost" href="#como-funciona">Como funciona?</a></div><aside class="balance"><small>O TEU SALDO DE DEMONSTRAÇÃO</small><div class="num" id="balance">12.540 <small>PTS</small></div><div class="line"></div><strong>▣ Conta Twitch ainda não ligada</strong></aside></section>
+<section class="strip" id="como-funciona"><div><b>01</b>Vê as streams</div><div><b>02</b>Acumula pontos</div><div><b>03</b>Escolhe recompensas</div><div><b>04</b>Faz o teu resgate</div></section>
+<section id="loja"><div class="section-head"><div><div class="tag">Escolhe o teu prémio</div><h2 id="recompensas">RECOMPENSAS</h2><p>O catálogo inicial da loja HSOUSA.</p></div></div><div class="filters" id="filters"><button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Impressão 3D">Impressão 3D</button><button class="filter" data-cat="Stream">Exclusivos da stream</button><button class="filter" data-cat="Experiências">Experiências</button></div><div class="grid" id="grid"></div></section>
+<section class="note"><strong>⚠ VERSÃO DE DEMONSTRAÇÃO</strong><br>O saldo apresentado é fictício e os resgates não são enviados nem descontados na Twitch. Esta versão serve para aprovar o visual e a experiência da loja. A ligação real exige autenticação Twitch, backend seguro e definição do sistema de pontos/créditos.</section>
+</main><footer class="footer">HSOUSA POINTS STORE · FEITO PARA A COMUNIDADE</footer>
+<div class="modal-back" id="modal"><div class="modal"><div class="tag">Confirmar recompensa</div><h3 id="modal-title">Resgatar recompensa?</h3><p id="modal-desc"></p><div class="modal-actions"><button class="close" id="cancel">Voltar</button><button class="primary" id="confirm">Confirmar</button></div></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Configuração pública do Supabase. A chave anon/publishable pode estar no frontend;
+// NUNCA coloques aqui a service_role key nem o segredo OAuth da Twitch.
+const SUPABASE_URL = 'https://itxedoycietmesbrlkpv.supabase.co';
+const SUPABASE_ANON_KEY = 'COLA_AQUI_A_CHAVE_ANON_OU_PUBLISHABLE_DA_SUPABASE';
+const supabaseReady = !!(window.supabase && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith('COLA_AQUI_'));
+const supabaseClient = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const rewards=[
+ {name:'Porta-chaves HSOUSA',cat:'Impressão 3D',desc:'Porta-chaves com identidade HSOUSA, feito em impressão 3D.',price:5000,icon:'♛',tag:'3D PRINT'},
+ {name:'Miniatura personalizada',cat:'Impressão 3D',desc:'Uma pequena peça personalizada, sujeita a aprovação do design.',price:15000,icon:'🏎',tag:'EXCLUSIVO'},
+ {name:'Placa com o teu nome',cat:'Impressão 3D',desc:'Placa decorativa personalizada com o teu nome ou nickname.',price:10000,icon:'▰',tag:'PERSONALIZÁVEL'},
+ {name:'Suporte / decorativo',cat:'Impressão 3D',desc:'Peça decorativa ou suporte impresso em 3D.',price:8000,icon:'◇',tag:'3D PRINT'},
+ {name:'Escolhe um desafio para a stream',cat:'Experiências',desc:'Propõe um desafio para uma próxima transmissão.',price:20000,icon:'◉',tag:'NA STREAM'},
+ {name:'Cargo VIP no Discord',cat:'Stream',desc:'Cargo VIP temporário na comunidade Discord.',price:25000,icon:'♛',tag:'COMUNIDADE'}
+];let selected=null;const fmt=n=>n.toLocaleString('pt-PT');function render(cat='Todos'){document.querySelector('#grid').innerHTML=rewards.filter(r=>cat==='Todos'||r.cat===cat).map((r,i)=>`<article class="card"><div class="visual"><span class="pill">${r.tag}</span><div class="symbol">${r.icon}</div></div><div class="body"><h3>${r.name}</h3><p>${r.desc}</p><div class="cost">${fmt(r.price)} <small>CRÉDITOS</small></div><button class="redeem" data-name="${r.name}">Ver resgate →</button></div></article>`).join('');document.querySelectorAll('.redeem').forEach(b=>b.onclick=()=>openReward(b.dataset.name));}function toast(s){const t=document.querySelector('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}function openReward(name){selected=rewards.find(r=>r.name===name);document.querySelector('#modal-title').textContent=selected.name;document.querySelector('#modal-desc').textContent=`Custo: ${fmt(selected.price)} créditos. Este é um resgate de demonstração; não será debitado qualquer ponto real.`;document.querySelector('#modal').classList.add('open')}document.querySelector('#filters').onclick=e=>{if(!e.target.matches('button'))return;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===e.target));render(e.target.dataset.cat)};document.querySelector('#cancel').onclick=()=>document.querySelector('#modal').classList.remove('open');document.querySelector('#confirm').onclick=()=>{document.querySelector('#modal').classList.remove('open');toast('Demonstração: resgate registado apenas visualmente.')};
+const loginButton = document.querySelector('#login');
+const balanceLabel = document.querySelector('.balance > small');
+const balanceNumber = document.querySelector('#balance');
+const balanceStatus = document.querySelector('.balance strong');
+
+function showSignedIn(user) {
+  const name = user.user_metadata?.full_name || user.user_metadata?.name || user.user_metadata?.user_name || user.email || 'Conta Twitch ligada';
+  loginButton.textContent = `✓ ${name} · Sair`;
+  balanceLabel.textContent = 'CONTA TWITCH LIGADA';
+  balanceNumber.innerHTML = '— <small>PTS</small>';
+  balanceStatus.textContent = 'Autenticação concluída · saldo ainda não ligado';
+}
+function showSignedOut() {
+  loginButton.textContent = '▣ Entrar com Twitch';
+  balanceLabel.textContent = 'O TEU SALDO DE DEMONSTRAÇÃO';
+  balanceNumber.innerHTML = '12.540 <small>PTS</small>';
+  balanceStatus.textContent = '▣ Conta Twitch ainda não ligada';
+}
+
+loginButton.onclick = async () => {
+  if (!supabaseReady) {
+    toast('Falta inserir a chave pública (anon/publishable) da Supabase no index.html.');
+    return;
+  }
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session) {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) toast(`Erro ao sair: ${error.message}`);
+    else showSignedOut();
+    return;
+  }
+  const redirectTo = window.location.origin + window.location.pathname;
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: 'twitch',
+    options: { redirectTo }
+  });
+  if (error) toast(`Não foi possível iniciar sessão: ${error.message}`);
+};
+
+async function initAuth() {
+  if (!supabaseReady) return;
+  const { data: { session }, error } = await supabaseClient.auth.getSession();
+  if (error) { toast(`Erro de autenticação: ${error.message}`); return; }
+  if (session?.user) showSignedIn(session.user); else showSignedOut();
+  supabaseClient.auth.onAuthStateChange((_event, nextSession) => {
+    if (nextSession?.user) showSignedIn(nextSession.user); else showSignedOut();
+  });
+}
+render();
+initAuth();
+</script></body></html>
