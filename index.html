@@ -20,7 +20,7 @@
 <script>
 // Configuração pública do Supabase. A chave anon/publishable pode estar no frontend;
 // NUNCA coloques aqui a service_role key nem o segredo OAuth da Twitch.
-const SUPABASE_URL = 'https://itxedoycietmesbrlkpv.supabase.co';
+const SUPABASE_URL = 'https://itxedoycjetmesbrlkpv.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_2sKNwnIlQQfEq_f0D6_DOQ_G4L315kT';
 const supabaseReady = !!(window.supabase && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith('COLA_AQUI_'));
 const supabaseClient = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
